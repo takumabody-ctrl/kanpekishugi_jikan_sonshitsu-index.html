@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a0a0f">
+<title>完璧主義 時間損失計算機 | PERFECTIONISM LOSS CALCULATOR</title>
+<meta name="description" content="「もう少しだけ直したい」が、年間何時間を溶かしているのか？先延ばし・手直し・決断回避の時間損失を金額で可視化します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --bg: #0a0a0f;
+  --card: #0d1421;
+  --border: #1e2d40;
+  --border-strong: #2d4055;
+  --text: #f0f4f8;
+  --muted: #94a5b8;
+  --dim: #4a5568;
+  --red: #ef4444;
+  --red-dark: #dc2626;
+  --orange: #f97316;
+  --amber: #f59e0b;
+  --gold: #d4a853;
+  --green: #22c55e;
+  --green-dark: #16a34a;
+  --blue: #3b82f6;
+  --glow-red: rgba(239,68,68,0.5);
+  --glow-orange: rgba(249,115,22,0.5);
+  --glow-amber: rgba(245,158,11,0.4);
+  --glow-gold: rgba(212,168,83,0.4);
+  --glow-green: rgba(34,197,94,0.4);
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans JP', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 0 40px;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero {
+  padding: 40px 24px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle, rgba(212,168,83,0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero > * { position: relative; z-index: 1; }
+
+.label-en {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--amber);
+  margin-bottom: 20px;
+  text-shadow: 0 0 12px var(--glow-amber);
+}
+
+.hero-visual {
+  width: 140px;
+  height: 200px;
+  margin: 0 auto 20px;
+}
+
+.hero-visual svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 20px rgba(212,168,83,0.25));
+}
+
+.hero h1 {
+  font-weight: 900;
+  font-size: 28px;
+  letter-spacing: 0.04em;
+  margin-bottom: 14px;
+  line-height: 1.3;
+}
+
+.hero h1 span {
+  background: linear-gradient(135deg, var(--red) 0%, var(--orange) 50%, var(--amber) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px var(--glow-red);
+  display: inline-block;
+  margin-top: 4px;
+}
+
+.hero .sub {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.7;
+  margin-bottom: 24px;
+  font-weight: 700;
+}
+
+.impact-box {
+  background: rgba(212,168,83,0.06);
+  border: 1px solid rgba(212,168,83,0.2);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 0 8px;
+  text-align: left;
+}
+
+.impact-row {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+  padding: 6px 0;
+}
+
+.impact-row strong {
+  color: var(--gold);
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.impact-row + .impact-row {
+  border-top: 1px solid rgba(212,168,83,0.1);
+  margin-top: 4px;
+  padding-top: 8px;
+}
+
+.impact-source {
+  font-size: 9px;
+  color: var(--dim);
+  margin-top: 2px;
+}
+
+/* ============================================
+   PROGRESS BAR
+   ============================================ */
+.progress-wrap {
+  padding: 0 24px;
+  margin: 24px 0 16px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.progress-label {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--amber);
+}
+
+.progress-step {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.progress-bar {
+  height: 6px;
+  background: var(--card);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--border);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--red), var(--orange), var(--amber));
+  border-radius: 4px;
+  transition: width 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  position: relative;
+  width: 50%;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 40px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shimmer 1.8s infinite;
+}
+
+@keyframes shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(200%); }
+}
+
+/* ============================================
+   STEP / FORM
+   ============================================ */
+.step {
+  padding: 0 24px;
+}
+
+.step-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  letter-spacing: 0.02em;
+}
+
+.step-desc {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.field { margin-bottom: 24px; }
+
+.field-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.field-label .val {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  color: var(--amber);
+  font-size: 14px;
+  text-shadow: 0 0 8px var(--glow-amber);
+}
+
+.opt-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.opt-list.cols1 { grid-template-columns: 1fr; }
+.opt-list.cols3 { grid-template-columns: 1fr 1fr 1fr; }
+
+.opt-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px 10px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: 'Noto Sans JP', sans-serif;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.opt-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.opt-btn.active {
+  background: rgba(239,68,68,0.12);
+  border-color: var(--red);
+  color: var(--text);
+  box-shadow: 0 0 16px rgba(239,68,68,0.2);
+  font-weight: 700;
+}
+
+.opt-btn:active { transform: scale(0.97); }
+
+.slider-wrap {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--border);
+  border-radius: 4px;
+  outline: none;
+  margin: 8px 0 4px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  background: var(--amber);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 12px var(--glow-amber);
+  border: 2px solid var(--bg);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  background: var(--amber);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 12px var(--glow-amber);
+  border: 2px solid var(--bg);
+}
+
+.slider-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--dim);
+  margin-top: 4px;
+}
+
+.preset-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.preset-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 12px;
+  color: var(--muted);
+  font-size: 11px;
+  font-family: 'Orbitron', sans-serif;
+  cursor: pointer;
+  transition: all 0.15s;
+  flex: 1;
+  text-align: center;
+}
+
+.preset-btn:hover { border-color: var(--border-strong); color: var(--text); }
+.preset-btn.active {
+  border-color: var(--amber);
+  color: var(--amber);
+  background: rgba(245,158,11,0.08);
+}
+
+.slider-hint {
+  text-align: center;
+  margin-top: 8px;
+  font-size: 10px;
+  color: var(--dim);
+}
+
+.slider-hint strong {
+  color: var(--amber);
+  font-family: 'Orbitron', sans-serif;
+}
+
+/* ============================================
+   QUESTION CARD (STEP 2)
+   ============================================ */
+.q-progress-wrap {
+  margin-bottom: 24px;
+}
+
+.q-progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+
+.q-progress-info .label {
+  color: var(--muted);
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 0.1em;
+}
+
+.q-progress-info .num {
+  color: var(--amber);
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.q-progress-bar {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.q-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--red), var(--orange), var(--amber));
+  border-radius: 2px;
+  transition: width 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  width: 0%;
+}
+
+.question-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 18px;
+  margin-bottom: 16px;
+  animation: cardSlideIn 0.4s ease;
+}
+
+@keyframes cardSlideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.q-category {
+  display: inline-block;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.q-category.cat-late {
+  background: rgba(239,68,68,0.15);
+  color: var(--red);
+  border: 1px solid var(--red);
+}
+
+.q-category.cat-fix {
+  background: rgba(249,115,22,0.15);
+  color: var(--orange);
+  border: 1px solid var(--orange);
+}
+
+.q-category.cat-dec {
+  background: rgba(245,158,11,0.15);
+  color: var(--amber);
+  border: 1px solid var(--amber);
+}
+
+.q-text {
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.7;
+  margin-bottom: 18px;
+  font-weight: 500;
+}
+
+.answer-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.answer-btn {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: 'Noto Sans JP', sans-serif;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.answer-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.answer-btn.selected {
+  background: rgba(239,68,68,0.12);
+  border-color: var(--red);
+  color: var(--text);
+  box-shadow: 0 0 16px rgba(239,68,68,0.25);
+  font-weight: 700;
+}
+
+.answer-btn:active { transform: scale(0.98); }
+
+.answer-radio {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.answer-btn.selected .answer-radio {
+  border-color: var(--red);
+  background: var(--red);
+}
+
+.answer-btn.selected .answer-radio::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+}
+
+/* ============================================
+   ACTION BUTTONS
+   ============================================ */
+.btn-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.btn {
+  padding: 16px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  font-family: 'Noto Sans JP', sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.btn-back {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.btn-back:hover { border-color: var(--border-strong); color: var(--text); }
+.btn-back:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn-next, .btn-calc {
+  background: linear-gradient(135deg, var(--red) 0%, var(--orange) 100%);
+  color: white;
+  box-shadow: 0 4px 16px rgba(239,68,68,0.4);
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.btn-next:hover, .btn-calc:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(239,68,68,0.5);
+}
+
+.btn-next:disabled {
+  background: var(--card);
+  color: var(--dim);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-full { grid-column: 1 / -1; }
+
+/* ============================================
+   RESULT
+   ============================================ */
+#result { padding: 0 16px; }
+
+.result-section {
+  margin-bottom: 28px;
+}
+
+.section-label {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--amber);
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+/* Main loss card */
+.main-loss-card {
+  background: linear-gradient(180deg, rgba(239,68,68,0.08) 0%, rgba(13,20,33,0.95) 100%);
+  border: 1px solid rgba(239,68,68,0.3);
+  border-radius: 20px;
+  padding: 28px 20px;
+  text-align: center;
+  animation: shockFlash 1.6s ease-out;
+}
+
+@keyframes shockFlash {
+  0% { background-color: rgba(239,68,68,0); }
+  15% { background-color: rgba(239,68,68,0.15); }
+  100% { background-color: rgba(239,68,68,0); }
+}
+
+.main-loss-title {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 12px;
+  letter-spacing: 0.1em;
+}
+
+.main-loss-time {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 56px;
+  color: var(--red);
+  letter-spacing: -0.04em;
+  margin-bottom: 4px;
+  text-shadow: 0 0 30px var(--glow-red);
+  line-height: 1.1;
+}
+
+.main-loss-unit {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--red);
+  margin-left: 6px;
+}
+
+.main-loss-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.loss-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(239,68,68,0.15);
+}
+
+.loss-split-item {
+  text-align: center;
+}
+
+.loss-split-label {
+  font-size: 10px;
+  color: var(--dim);
+  margin-bottom: 4px;
+}
+
+.loss-split-value {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.loss-split-value.gold { color: var(--gold); text-shadow: 0 0 8px var(--glow-gold); }
+.loss-split-value.orange { color: var(--orange); text-shadow: 0 0 8px var(--glow-orange); }
+
+/* Bar chart */
+.bar-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.bar-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  text-align: center;
+  color: var(--text);
+}
+
+.bar-item { margin-bottom: 14px; }
+.bar-item:last-child { margin-bottom: 0; }
+
+.bar-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.bar-name { color: var(--text); font-weight: 500; }
+
+.bar-amount {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.bar-amount.red { color: var(--red); }
+.bar-amount.orange { color: var(--orange); }
+.bar-amount.amber { color: var(--amber); }
+
+.bar-track {
+  height: 10px;
+  background: var(--bg);
+  border-radius: 5px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 5px;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: barGrow 0.8s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+
+.bar-fill.red {
+  background: linear-gradient(90deg, var(--red), var(--red-dark));
+  box-shadow: 0 0 12px var(--glow-red);
+  animation-delay: 0.1s;
+}
+
+.bar-fill.orange {
+  background: linear-gradient(90deg, var(--orange), #ea580c);
+  box-shadow: 0 0 12px var(--glow-orange);
+  animation-delay: 0.28s;
+}
+
+.bar-fill.amber {
+  background: linear-gradient(90deg, var(--amber), #d97706);
+  box-shadow: 0 0 12px var(--glow-amber);
+  animation-delay: 0.46s;
+}
+
+@keyframes barGrow { to { transform: scaleX(1); } }
+
+.bar-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.bar-pct {
+  font-size: 10px;
+  color: var(--dim);
+  font-family: 'Orbitron', sans-serif;
+}
+
+.score-badge {
+  font-size: 9px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-weight: 500;
+  background: var(--bg);
+  font-family: 'Orbitron', sans-serif;
+}
+
+/* Type card */
+.type-card {
+  background: linear-gradient(180deg, var(--card) 0%, rgba(13,20,33,0.6) 100%);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 24px 18px;
+  text-align: center;
+  transform-origin: center;
+  animation: cardFlip 0.7s ease forwards;
+}
+
+@keyframes cardFlip {
+  0% { transform: rotateY(90deg); opacity: 0; }
+  100% { transform: rotateY(0deg); opacity: 1; }
+}
+
+.type-card.type-danger { border-color: var(--red); box-shadow: 0 0 24px rgba(239,68,68,0.2); }
+.type-card.type-warn { border-color: var(--amber); box-shadow: 0 0 24px rgba(245,158,11,0.2); }
+.type-card.type-good { border-color: var(--green); box-shadow: 0 0 24px rgba(34,197,94,0.2); }
+.type-card.type-none { border-color: var(--blue); box-shadow: 0 0 24px rgba(59,130,246,0.2); }
+
+.type-emoji {
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+
+.type-label-en {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.type-name {
+  font-size: 24px;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+
+.type-name.danger { color: var(--red); text-shadow: 0 0 16px var(--glow-red); }
+.type-name.warn { color: var(--amber); text-shadow: 0 0 16px var(--glow-amber); }
+.type-name.good { color: var(--green); text-shadow: 0 0 16px var(--glow-green); }
+.type-name.none { color: var(--blue); }
+
+.type-subname {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.type-desc {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.7;
+  padding: 14px;
+  background: rgba(13,20,33,0.6);
+  border-radius: 10px;
+  text-align: left;
+}
+
+.type-source {
+  font-size: 10px;
+  color: var(--dim);
+  margin-top: 10px;
+  font-style: italic;
+}
+
+/* 80-point recovery card */
+.recovery-card {
+  background: linear-gradient(180deg, rgba(34,197,94,0.08) 0%, var(--card) 100%);
+  border: 1px solid rgba(34,197,94,0.3);
+  border-radius: 16px;
+  padding: 22px 18px;
+}
+
+.recovery-title {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: var(--text);
+  text-align: center;
+}
+
+.recovery-title .accent {
+  color: var(--green);
+  font-weight: 900;
+}
+
+.recovery-main {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.recovery-value {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 36px;
+  color: var(--green);
+  text-shadow: 0 0 20px var(--glow-green);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.recovery-unit {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--green);
+  margin-left: 4px;
+}
+
+.recovery-money {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--gold);
+  margin-top: 4px;
+}
+
+.recovery-note {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.7;
+  padding: 12px;
+  background: rgba(13,20,33,0.6);
+  border-radius: 10px;
+  border-left: 3px solid var(--green);
+  margin-top: 10px;
+}
+
+/* Next move card */
+.next-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 18px;
+}
+
+.next-title {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  text-align: center;
+  color: var(--text);
+}
+
+.next-message {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.7;
+  padding: 14px;
+  background: rgba(13,20,33,0.6);
+  border-radius: 10px;
+  border-left: 3px solid var(--amber);
+}
+
+/* Compare cards */
+.compare-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.compare-title {
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.compare-item {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 10px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+.compare-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.compare-emoji {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.compare-label {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.compare-value {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--amber);
+  text-shadow: 0 0 8px var(--glow-amber);
+}
+
+/* Share */
+.share-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+}
+
+.share-title {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.share-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.share-btn {
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+
+.share-x { background: #000; color: white; border: 1px solid var(--border); }
+.share-x:hover { background: #1a1a1a; }
+
+.share-copy {
+  background: var(--card);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.share-copy:hover { border-color: var(--amber); color: var(--amber); }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--card);
+  border: 1px solid var(--amber);
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-size: 12px;
+  color: var(--amber);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(245,158,11,0.3);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Footer */
+.footer {
+  margin-top: 40px;
+  padding: 24px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+.disclaimer {
+  font-size: 10px;
+  color: var(--dim);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.disclaimer strong { color: var(--muted); }
+
+.credit {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 16px;
+}
+
+.credit a {
+  color: var(--amber);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+/* SVG sand animations */
+@keyframes sandFall {
+  0% { transform: translateY(0); opacity: 1; }
+  80% { transform: translateY(60px); opacity: 0.5; }
+  100% { transform: translateY(75px); opacity: 0; }
+}
+
+.sand-drop {
+  animation: sandFall 1.5s ease-in infinite;
+}
+
+@keyframes yenSink {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50% { transform: translateY(6px); opacity: 0.85; }
+}
+
+.yen-sink {
+  animation: yenSink 4s ease-in-out infinite;
+}
+
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============================================
+       HERO
+       ============================================ -->
+  <header class="hero">
+    <div class="label-en">PERFECTIONISM LOSS CALCULATOR</div>
+
+    <div class="hero-visual">
+      <svg viewBox="0 0 140 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sandTop" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#d4a853"/>
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.7"/>
+          </linearGradient>
+          <linearGradient id="sandBottom" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f97316"/>
+            <stop offset="100%" stop-color="#ef4444"/>
+          </linearGradient>
+        </defs>
+
+        <!-- 砂時計の枠 -->
+        <path d="M20,10 L120,10 L80,95 L120,190 L20,190 L60,95 Z"
+          fill="none" stroke="#2d4055" stroke-width="3" stroke-linejoin="round"/>
+
+        <!-- 上部の砂（残り時間・ゴールド） -->
+        <path d="M25,15 L115,15 L78,90 L62,90 Z"
+          fill="url(#sandTop)" opacity="0.85"/>
+
+        <!-- くびれ部分（中央） -->
+        <ellipse cx="70" cy="95" rx="4" ry="3" fill="#f59e0b" opacity="0.95"/>
+
+        <!-- 下部の砂（損失時間・赤） -->
+        <path d="M62,105 L78,105 L110,182 L30,182 Z"
+          fill="url(#sandBottom)" opacity="0.75"/>
+
+        <!-- 砂粒（落下アニメ） -->
+        <circle cx="70" cy="100" r="2" fill="#f59e0b" class="sand-drop"/>
+        <circle cx="68" cy="100" r="1.5" fill="#f59e0b" class="sand-drop" style="animation-delay:-0.5s"/>
+        <circle cx="72" cy="100" r="1.5" fill="#f59e0b" class="sand-drop" style="animation-delay:-1s"/>
+
+        <!-- ¥マーク（下部に沈む） -->
+        <text x="70" y="158" text-anchor="middle"
+          font-family="Orbitron, sans-serif" font-size="22" font-weight="900"
+          fill="#ef4444" opacity="0.7" class="yen-sink">¥</text>
+
+        <!-- 受け皿 -->
+        <ellipse cx="70" cy="194" rx="55" ry="3" fill="#1e2d40" opacity="0.6"/>
+      </svg>
+    </div>
+
+    <h1>完璧主義<br><span>時間損失計算機</span></h1>
+
+    <p class="sub">
+      「もう少しだけ直したい」が、<br>年間◯時間を溶かしていた。
+    </p>
+
+    <div class="impact-box">
+      <div class="impact-row">
+        🎓 若者の <strong>33%</strong> が「有害な完璧主義」に苦しんでいる
+        <div class="impact-source">Curran & Hill, LSE 2019年研究</div>
+      </div>
+      <div class="impact-row">
+        ⏱️ 完璧主義者は1タスクに <strong>1.5〜2倍</strong> の時間をかける傾向
+        <div class="impact-source">Harvard Business Review</div>
+      </div>
+      <div class="impact-row">
+        🚀 「80点で出す戦略」採用者の生産性改善率 <strong>平均30〜40%</strong>
+        <div class="impact-source">パレートの法則・各種研究</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================
+       PROGRESS BAR
+       ============================================ -->
+  <div class="progress-wrap">
+    <div class="progress-info">
+      <div class="progress-label">DIAGNOSIS PROGRESS</div>
+      <div class="progress-step"><span id="stepNow">1</span> / 2</div>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progFill" style="width:50%"></div>
+    </div>
+  </div>
+
+  <!-- ============================================
+       STEP 1 - 基本情報
+       ============================================ -->
+  <section id="step1" class="step">
+    <h2 class="step-title">STEP 1 / あなたの基本情報</h2>
+    <p class="step-desc">時給と作業時間から損失を計算します</p>
+
+    <!-- Q1: 職業 -->
+    <div class="field">
+      <div class="field-label"><span>① 職業・ライフスタイル</span></div>
+      <div class="opt-list">
+        <div class="opt-btn active" data-job="employee" data-days="240">会社員・正社員</div>
+        <div class="opt-btn" data-job="freelance" data-days="250">フリーランス・副業</div>
+        <div class="opt-btn" data-job="student" data-days="200">学生</div>
+        <div class="opt-btn" data-job="parent" data-days="200">主婦・主夫</div>
+        <div class="opt-btn" data-job="other" data-days="200" style="grid-column:1/-1;">その他</div>
+      </div>
+    </div>
+
+    <!-- Q2: 時給 -->
+    <div class="field">
+      <div class="field-label">
+        <span>② あなたの時給</span>
+        <span class="val">¥<span id="wageVal">1,500</span></span>
+      </div>
+      <div class="slider-wrap">
+        <input type="range" id="wageInput" min="500" max="10000" step="100" value="1500">
+        <div class="slider-row">
+          <span>¥500</span>
+          <span>¥10,000</span>
+        </div>
+        <div class="preset-row">
+          <div class="preset-btn" data-wage="1000">¥1,000</div>
+          <div class="preset-btn active" data-wage="1500">¥1,500</div>
+          <div class="preset-btn" data-wage="2000">¥2,000</div>
+          <div class="preset-btn" data-wage="3000">¥3,000</div>
+          <div class="preset-btn" data-wage="5000">¥5,000</div>
+        </div>
+        <div class="slider-hint" id="wageHint">
+          目安：会社員の時給換算（年収÷総労働時間）
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3: 1日の作業時間 -->
+    <div class="field">
+      <div class="field-label">
+        <span>③ 1日の作業時間</span>
+        <span class="val"><span id="hoursVal">8</span>時間</span>
+      </div>
+      <div class="slider-wrap">
+        <input type="range" id="hoursInput" min="1" max="12" step="0.5" value="8">
+        <div class="slider-row">
+          <span>1時間</span>
+          <span>12時間</span>
+        </div>
+        <div class="slider-hint">
+          年間作業時間 <strong id="annualHours">1,920</strong> 時間
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-full btn-next" id="toStep2">12問診断へ →</button>
+    </div>
+  </section>
+
+  <!-- ============================================
+       STEP 2 - 12問診断
+       ============================================ -->
+  <section id="step2" class="step" hidden>
+    <h2 class="step-title">STEP 2 / 完璧主義パターン診断</h2>
+    <p class="step-desc">12問・各問4択でタップしてください</p>
+
+    <!-- 質問プログレス -->
+    <div class="q-progress-wrap">
+      <div class="q-progress-info">
+        <span class="label">QUESTION</span>
+        <span class="num"><span id="qNum">1</span> / 12</span>
+      </div>
+      <div class="q-progress-bar">
+        <div class="q-progress-fill" id="qProgFill"></div>
+      </div>
+    </div>
+
+    <!-- 質問カード -->
+    <div class="question-card" id="questionCard">
+      <span class="q-category" id="qCategory">PROCRASTINATION</span>
+      <div class="q-text" id="qText">質問文がここに入ります</div>
+      <div class="answer-list">
+        <div class="answer-btn" data-score="0">
+          <div class="answer-radio"></div>
+          <span>ほぼない</span>
+        </div>
+        <div class="answer-btn" data-score="1">
+          <div class="answer-radio"></div>
+          <span>たまにある</span>
+        </div>
+        <div class="answer-btn" data-score="2">
+          <div class="answer-radio"></div>
+          <span>よくある</span>
+        </div>
+        <div class="answer-btn" data-score="3">
+          <div class="answer-radio"></div>
+          <span>ほぼ毎回</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-back" id="qBack">← 前へ</button>
+      <button class="btn btn-next" id="qNext" disabled>次へ →</button>
+    </div>
+  </section>
+
+  <!-- ============================================
+       RESULT
+       ============================================ -->
+  <div id="result" hidden>
+
+    <!-- Section 1: メインの年間損失 -->
+    <div class="result-section">
+      <div class="section-label">YOUR ANNUAL LOSS</div>
+      <div class="main-loss-card">
+        <div class="main-loss-title">完璧主義で年間</div>
+        <div>
+          <span class="main-loss-time" id="mainLossTime">0</span><span class="main-loss-unit">時間</span>
+        </div>
+        <div class="main-loss-sub">溶かしています</div>
+        <div class="loss-split">
+          <div class="loss-split-item">
+            <div class="loss-split-label">金額換算</div>
+            <div class="loss-split-value gold" id="lossMoney">¥0</div>
+          </div>
+          <div class="loss-split-item">
+            <div class="loss-split-label">1日あたり</div>
+            <div class="loss-split-value orange" id="lossPerDay">0時間 ¥0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: 3パターン分解 -->
+    <div class="result-section">
+      <div class="section-label">LOSS BREAKDOWN</div>
+      <div class="bar-card">
+        <div class="bar-title">3つの損失パターン分解</div>
+
+        <div class="bar-item">
+          <div class="bar-info">
+            <span class="bar-name">🐢 先延ばし損失</span>
+            <span class="bar-amount red"><span id="bar1Time">0</span>時間</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill red" id="bar1Fill" style="width:0%"></div>
+          </div>
+          <div class="bar-meta">
+            <span class="bar-pct"><span id="bar1Pct">0</span>%</span>
+            <span class="score-badge">スコア <span id="bar1Score">0</span>点</span>
+          </div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar-info">
+            <span class="bar-name">🔧 手直し損失</span>
+            <span class="bar-amount orange"><span id="bar2Time">0</span>時間</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill orange" id="bar2Fill" style="width:0%"></div>
+          </div>
+          <div class="bar-meta">
+            <span class="bar-pct"><span id="bar2Pct">0</span>%</span>
+            <span class="score-badge">スコア <span id="bar2Score">0</span>点</span>
+          </div>
+        </div>
+
+        <div class="bar-item">
+          <div class="bar-info">
+            <span class="bar-name">🤔 決断回避損失</span>
+            <span class="bar-amount amber"><span id="bar3Time">0</span>時間</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill amber" id="bar3Fill" style="width:0%"></div>
+          </div>
+          <div class="bar-meta">
+            <span class="bar-pct"><span id="bar3Pct">0</span>%</span>
+            <span class="score-badge">スコア <span id="bar3Score">0</span>点</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: タイプ判定 -->
+    <div class="result-section">
+      <div class="section-label">YOUR TYPE</div>
+      <div class="type-card" id="typeCard">
+        <div class="type-emoji" id="typeEmoji">⚠️</div>
+        <div class="type-label-en">PERFECTIONISM TYPE</div>
+        <div class="type-name" id="typeName">診断中</div>
+        <div class="type-subname" id="typeSubname"></div>
+        <div class="type-desc" id="typeDesc"></div>
+        <div class="type-source">根拠：Curran & Hill, LSE 2019年研究を参考にした分類</div>
+      </div>
+    </div>
+
+    <!-- Section 4: 80点戦略の回収試算 -->
+    <div class="result-section">
+      <div class="section-label">80-POINT STRATEGY RECOVERY</div>
+      <div class="recovery-card">
+        <div class="recovery-title">
+          今日から <span class="accent">「80点で出す」</span> を始めたら…
+        </div>
+        <div class="recovery-main">
+          <span class="recovery-value" id="recoveryTime">0</span><span class="recovery-unit">時間</span>
+          <div class="recovery-money" id="recoveryMoney">¥0 分の時間</div>
+        </div>
+        <div class="recovery-note" id="recoveryNote">
+          最大の損失パターンから取り戻せます。
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 5: 次の一手 -->
+    <div class="result-section">
+      <div class="section-label">YOUR NEXT MOVE</div>
+      <div class="next-card">
+        <div class="next-title">🎯 タイプ別「次の一手」</div>
+        <div class="next-message" id="nextMessage">
+          次の一手がここに表示されます
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 6: 比較カード -->
+    <div class="result-section">
+      <div class="section-label">WHAT YOU COULD DO</div>
+      <div class="compare-card">
+        <div class="compare-title">💎 <span id="cmpTotalTime">0</span>時間でできること</div>
+        <div class="compare-grid">
+          <div class="compare-item" data-cmp="book">
+            <div class="compare-emoji">📚</div>
+            <div class="compare-label">読書</div>
+            <div class="compare-value"><span id="cmpBook">0</span>冊分</div>
+          </div>
+          <div class="compare-item" data-cmp="side">
+            <div class="compare-emoji">💼</div>
+            <div class="compare-label">副業（時給¥2,000）</div>
+            <div class="compare-value">¥<span id="cmpSide">0</span></div>
+          </div>
+          <div class="compare-item" data-cmp="travel">
+            <div class="compare-emoji">✈️</div>
+            <div class="compare-label">海外旅行</div>
+            <div class="compare-value"><span id="cmpTravel">0</span>回分</div>
+          </div>
+          <div class="compare-item" data-cmp="cert">
+            <div class="compare-emoji">📜</div>
+            <div class="compare-label">資格勉強</div>
+            <div class="compare-value"><span id="cmpCert">0</span>資格分</div>
+          </div>
+          <div class="compare-item" data-cmp="movie">
+            <div class="compare-emoji">🎬</div>
+            <div class="compare-label">映画</div>
+            <div class="compare-value"><span id="cmpMovie">0</span>本分</div>
+          </div>
+          <div class="compare-item" data-cmp="exercise">
+            <div class="compare-emoji">🏃</div>
+            <div class="compare-label">運動（30分/回）</div>
+            <div class="compare-value"><span id="cmpExercise">0</span>回分</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 7: Share -->
+    <div class="result-section">
+      <div class="share-card">
+        <div class="share-title">結果をシェア</div>
+        <div class="share-row">
+          <button class="share-btn share-x" id="shareX">𝕏 でシェア</button>
+          <button class="share-btn share-copy" id="shareCopy">結果をコピー</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Restart -->
+    <div class="result-section">
+      <button class="btn btn-back" id="restartBtn" style="width:100%;">もう一度診断する</button>
+    </div>
+  </div>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="footer">
+    <div class="disclaimer">
+      <strong>※ 免責事項</strong><br>
+      本ツールの時間損失計算は概算シミュレーションです。<br>
+      実際の損失時間・金額は個人差・職種・状況により大きく異なります。<br>
+      参考値としてご活用ください。<br><br>
+      <strong>※ 心理学的免責</strong><br>
+      「健全型/有害型」の判定は Curran & Hill（2019）の研究を参考にした簡易的な分類であり、臨床診断ではありません。<br>
+      強い不安・抑うつ症状が続く場合は専門機関にご相談ください。<br>
+      <span style="color:var(--amber);">よりそいホットライン：0120-279-338（無料・24時間）</span>
+    </div>
+    <div class="credit">
+      制作：<a href="https://www.tiktok.com/@Takuma_Kun_" target="_blank">Takuma</a><br>
+      <span style="color:var(--dim);font-size:10px;">人生を数値化するメディア</span>
+    </div>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast">コピーしました</div>
+
+<script>
+'use strict';
+
+// ============================================
+// QUESTIONS DATA
+// ============================================
+const QUESTIONS = [
+  // 先延ばし (procrastination)
+  { cat: 'late', label: '先延ばし', text: 'Q1. 「完璧にできない気がして」着手が遅れることがある' },
+  { cat: 'late', label: '先延ばし', text: 'Q2. 準備・計画に時間をかけすぎて、実行が遅くなる' },
+  { cat: 'late', label: '先延ばし', text: 'Q3. 「もう少し準備してから」という言い訳で先送りする' },
+  { cat: 'late', label: '先延ばし', text: 'Q4. 締め切り直前まで本格的に動けないことがある' },
+  // 手直し (fix)
+  { cat: 'fix', label: '手直し', text: 'Q5. 提出・公開前に何度も確認・修正を繰り返す' },
+  { cat: 'fix', label: '手直し', text: 'Q6. 「これで大丈夫か」と気になって、終わった後も不安が続く' },
+  { cat: 'fix', label: '手直し', text: 'Q7. 他の人が「十分」と言っても、自分は満足できないことがある' },
+  { cat: 'fix', label: '手直し', text: 'Q8. 小さなミスを発見すると、全体をやり直したくなる' },
+  // 決断回避 (decision)
+  { cat: 'dec', label: '決断回避', text: 'Q9. 複数の選択肢から決められず、長時間考え込む' },
+  { cat: 'dec', label: '決断回避', text: 'Q10. 「失敗したくない」気持ちで、決断を先送りにすることがある' },
+  { cat: 'dec', label: '決断回避', text: 'Q11. 完璧な選択肢がないと、どれも選べなくなる' },
+  { cat: 'dec', label: '決断回避', text: 'Q12. 決断したあとも「あれで良かったか」と繰り返し考える' }
+];
+
+const CAT_LABEL_EN = {
+  late: 'PROCRASTINATION',
+  fix: 'OVER-EDITING',
+  dec: 'DECISION AVOIDANCE'
+};
+
+// ============================================
+// STATE
+// ============================================
+const state = {
+  job: 'employee',
+  workDays: 240,
+  hourlyWage: 1500,
+  hoursPerDay: 8,
+  currentQ: 0,
+  answers: new Array(12).fill(null)
+};
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const fmt = n => '¥' + Math.floor(n).toLocaleString();
+
+// ============================================
+// STEP NAV
+// ============================================
+function showStep(n) {
+  $('#step1').hidden = n !== 1;
+  $('#step2').hidden = n !== 2;
+  $('#result').hidden = n !== 3;
+  $('#stepNow').textContent = Math.min(n, 2);
+  const pct = n === 1 ? 50 : 100;
+  $('#progFill').style.width = pct + '%';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ============================================
+// STEP 1 BINDINGS
+// ============================================
+$$('[data-job]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $$('[data-job]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.job = btn.dataset.job;
+    state.workDays = +btn.dataset.days;
+    updateAnnualHours();
+    // ヒント更新
+    const hint = $('#wageHint');
+    if (state.job === 'freelance') {
+      hint.innerHTML = '目安：フリーランス月収÷160時間（例：月50万なら時給<strong>¥3,125</strong>）';
+    } else if (state.job === 'employee') {
+      hint.innerHTML = '目安：会社員の時給換算（年収÷総労働時間）';
+    } else {
+      hint.innerHTML = '目安：自分の1時間の市場価値';
+    }
+  });
+});
+
+$('#wageInput').addEventListener('input', e => {
+  state.hourlyWage = +e.target.value;
+  $('#wageVal').textContent = state.hourlyWage.toLocaleString();
+  $$('.preset-btn').forEach(b => b.classList.toggle('active', +b.dataset.wage === state.hourlyWage));
+});
+
+$$('.preset-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const w = +btn.dataset.wage;
+    state.hourlyWage = w;
+    $('#wageInput').value = w;
+    $('#wageVal').textContent = w.toLocaleString();
+    $$('.preset-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+$('#hoursInput').addEventListener('input', e => {
+  state.hoursPerDay = +e.target.value;
+  $('#hoursVal').textContent = state.hoursPerDay;
+  updateAnnualHours();
+});
+
+function updateAnnualHours() {
+  const annual = state.workDays * state.hoursPerDay;
+  $('#annualHours').textContent = annual.toLocaleString();
+}
+
+// ============================================
+// STEP 2 - QUESTION RENDERING
+// ============================================
+function renderQuestion() {
+  const q = QUESTIONS[state.currentQ];
+  $('#qNum').textContent = state.currentQ + 1;
+  $('#qProgFill').style.width = ((state.currentQ + 1) / 12 * 100) + '%';
+
+  const catEl = $('#qCategory');
+  catEl.className = 'q-category cat-' + q.cat;
+  catEl.textContent = CAT_LABEL_EN[q.cat];
+
+  $('#qText').textContent = q.text;
+
+  // 質問カード再アニメ
+  const card = $('#questionCard');
+  card.style.animation = 'none';
+  card.offsetHeight; // reflow
+  card.style.animation = '';
+
+  // 既存回答チェック
+  const ans = state.answers[state.currentQ];
+  $$('.answer-btn').forEach(btn => {
+    const score = +btn.dataset.score;
+    btn.classList.toggle('selected', ans === score);
+  });
+
+  // ボタン状態
+  $('#qBack').disabled = state.currentQ === 0;
+  $('#qNext').disabled = ans === null;
+  $('#qNext').textContent = state.currentQ === 11 ? '診断する →' : '次へ →';
+}
+
+$$('.answer-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const score = +btn.dataset.score;
+    state.answers[state.currentQ] = score;
+    $$('.answer-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    $('#qNext').disabled = false;
+    // 自動的に次へ進む（少し遅延）
+    setTimeout(() => {
+      if (state.currentQ < 11) {
+        state.currentQ++;
+        renderQuestion();
+      } else {
+        calculate();
+        showStep(3);
+      }
+    }, 350);
+  });
+});
+
+$('#qNext').addEventListener('click', () => {
+  if (state.answers[state.currentQ] === null) return;
+  if (state.currentQ < 11) {
+    state.currentQ++;
+    renderQuestion();
+  } else {
+    calculate();
+    showStep(3);
+  }
+});
+
+$('#qBack').addEventListener('click', () => {
+  if (state.currentQ > 0) {
+    state.currentQ--;
+    renderQuestion();
+  }
+});
+
+// ============================================
+// NAVIGATION BUTTONS
+// ============================================
+$('#toStep2').addEventListener('click', () => {
+  state.currentQ = 0;
+  state.answers = new Array(12).fill(null);
+  renderQuestion();
+  showStep(2);
+});
+
+$('#restartBtn').addEventListener('click', () => {
+  state.currentQ = 0;
+  state.answers = new Array(12).fill(null);
+  showStep(1);
+});
+
+// ============================================
+// COUNT UP TIME
+// ============================================
+function countUpTime(el, target, duration = 1800) {
+  let start = null;
+  function frame(ts) {
+    if (!start) start = ts;
+    const prog = Math.min((ts - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - prog, 3);
+    const cur = Math.floor(target * ease);
+    el.textContent = cur.toLocaleString();
+    el.style.textShadow = `0 0 ${10 + ease * 30}px rgba(239,68,68,${0.3 + ease * 0.6})`;
+    if (prog < 1) requestAnimationFrame(frame);
+    else el.textContent = Math.floor(target).toLocaleString();
+  }
+  requestAnimationFrame(frame);
+}
+
+// ============================================
+// CALCULATE
+// ============================================
+function calculate() {
+  // 各ブロックのスコア
+  const lateRaw = state.answers.slice(0, 4).reduce((a, b) => a + b, 0); // 0-12
+  const fixRaw = state.answers.slice(4, 8).reduce((a, b) => a + b, 0);
+  const decRaw = state.answers.slice(8, 12).reduce((a, b) => a + b, 0);
+
+  const lateScore = Math.round(lateRaw / 12 * 100); // 0-100
+  const fixScore = Math.round(fixRaw / 12 * 100);
+  const decScore = Math.round(decRaw / 12 * 100);
+  const totalScore = Math.round((lateRaw + fixRaw + decRaw) / 36 * 100);
+
+  // 年間損失時間
+  const baseAnnualHours = state.workDays * state.hoursPerDay;
+  const lateHours = baseAnnualHours * (lateScore / 100) * 0.15;
+  const fixHours = baseAnnualHours * (fixScore / 100) * 0.12;
+  const decHours = baseAnnualHours * (decScore / 100) * 0.08;
+  const totalHours = lateHours + fixHours + decHours;
+
+  // 金額換算
+  const totalMoney = totalHours * state.hourlyWage;
+
+  // 1日あたり
+  const perDayHours = totalHours / state.workDays;
+  const perDayMoney = perDayHours * state.hourlyWage;
+
+  // タイプ判定
+  let type, typeName, typeSubname, typeEmoji, typeClass, typeDesc, nextMsg;
+
+  if (totalScore < 30) {
+    type = 'none';
+    typeName = '非完璧主義型';
+    typeSubname = 'Low Perfectionism';
+    typeEmoji = '🌊';
+    typeClass = 'type-none';
+    typeDesc = 'あなたは完璧主義の傾向が低い、柔軟なタイプです。「ほどほど」で進められる強みがあります。逆に「もう少し丁寧に」が成果を変える場面もあるので、重要な仕事だけ集中するメリハリ戦略が効きます。';
+    nextMsg = '完璧主義は強くないので、損失も小さい。逆に「ここぞ」の場面で品質を上げる余地があるかも。仕事内容と完璧度のメリハリを意識してみよう。';
+  } else if (totalScore < 60 && lateScore < 40) {
+    type = 'good';
+    typeName = '健全型';
+    typeSubname = 'Adaptive Perfectionism';
+    typeEmoji = '⚖️';
+    typeClass = 'type-good';
+    typeDesc = '品質へのこだわりはあるが、行動は止まっていない。完璧主義を「強み」として使えている状態です。LSEの研究では「適応的完璧主義」と呼ばれる、最も生産的なタイプ。';
+    nextMsg = '完璧主義はあなたの強み。「どこに使うか」を選ぶことが次のステップ。重要な仕事に集中して使い、それ以外は80点で流す「メリハリ戦略」を試してみて。';
+  } else if (totalScore < 60 && lateScore >= 40) {
+    type = 'warn';
+    typeName = '移行型';
+    typeSubname = 'Transitional / At Risk';
+    typeEmoji = '🔄';
+    typeClass = 'type-warn';
+    typeDesc = '今は境界線上にいます。手直しと決断回避はコントロールできているが、先延ばしが増えてきたら「有害型」に移行するサイン。今のうちに対策すれば健全型に戻れます。';
+    nextMsg = '先延ばしが増えてきたら「有害型」に移行するサイン。今のうちに「着手ファースト」の習慣を作ろう。タイマー5分でいいから手を動かし始める練習が効きます。';
+  } else {
+    type = 'danger';
+    typeName = '有害型';
+    typeSubname = 'Maladaptive Perfectionism';
+    typeEmoji = '🚨';
+    typeClass = 'type-danger';
+    typeDesc = '先延ばしと決断回避が強く、品質へのこだわりがスタートを妨げている状態。LSEの研究では「非適応的完璧主義」と呼ばれ、若者の33%が苦しんでいる傾向です。';
+    nextMsg = 'まず「60点で出す」を1回やってみる。「先に出して、後で直す」の経験が完璧主義の呪縛を緩める最初のステップ。完璧な準備ではなく、ラフな実行が突破口になります。';
+  }
+
+  // 80点戦略回収
+  const recoveryHours = totalHours * 0.7;
+  const recoveryMoney = recoveryHours * state.hourlyWage;
+
+  // 最大の損失パターン
+  let maxName = '先延ばし';
+  let maxValue = lateHours;
+  if (fixHours > maxValue) { maxName = '手直し'; maxValue = fixHours; }
+  if (decHours > maxValue) { maxName = '決断回避'; maxValue = decHours; }
+
+  // ============================================
+  // RENDER
+  // ============================================
+
+  // Section 1: メイン損失
+  countUpTime($('#mainLossTime'), totalHours);
+  $('#lossMoney').textContent = fmt(totalMoney);
+  $('#lossPerDay').textContent = perDayHours.toFixed(1) + '時間 ' + fmt(perDayMoney);
+
+  // Section 2: 3パターン棒グラフ
+  const maxBar = Math.max(lateHours, fixHours, decHours, 1);
+  const totalH = lateHours + fixHours + decHours;
+
+  $('#bar1Time').textContent = Math.round(lateHours);
+  $('#bar1Fill').style.width = (lateHours / maxBar * 100) + '%';
+  $('#bar1Pct').textContent = Math.round(lateHours / totalH * 100);
+  $('#bar1Score').textContent = lateScore;
+
+  $('#bar2Time').textContent = Math.round(fixHours);
+  $('#bar2Fill').style.width = (fixHours / maxBar * 100) + '%';
+  $('#bar2Pct').textContent = Math.round(fixHours / totalH * 100);
+  $('#bar2Score').textContent = fixScore;
+
+  $('#bar3Time').textContent = Math.round(decHours);
+  $('#bar3Fill').style.width = (decHours / maxBar * 100) + '%';
+  $('#bar3Pct').textContent = Math.round(decHours / totalH * 100);
+  $('#bar3Score').textContent = decScore;
+
+  // Section 3: タイプ判定
+  const tCard = $('#typeCard');
+  tCard.className = 'type-card ' + typeClass;
+  // re-trigger animation
+  tCard.style.animation = 'none';
+  tCard.offsetHeight;
+  tCard.style.animation = '';
+
+  $('#typeEmoji').textContent = typeEmoji;
+  const tName = $('#typeName');
+  tName.textContent = typeName;
+  tName.className = 'type-name ' + (type === 'danger' ? 'danger' : type === 'warn' ? 'warn' : type === 'good' ? 'good' : 'none');
+  $('#typeSubname').textContent = typeSubname;
+  $('#typeDesc').textContent = typeDesc;
+
+  // Section 4: 80点戦略
+  $('#recoveryTime').textContent = Math.round(recoveryHours).toLocaleString();
+  $('#recoveryMoney').textContent = fmt(recoveryMoney) + ' 分の時間';
+  $('#recoveryNote').textContent = `そのうち「${maxName}損失」が最も大きい（${Math.round(maxValue)}時間中の${Math.round(maxValue * 0.7)}時間を回収可能）。まずそこから手をつければ最大のリターンが得られます。`;
+
+  // Section 5: 次の一手
+  $('#nextMessage').textContent = nextMsg;
+
+  // Section 6: 比較
+  $('#cmpTotalTime').textContent = Math.round(totalHours);
+  $('#cmpBook').textContent = Math.round(totalHours / 1); // 1冊1時間
+  $('#cmpSide').textContent = Math.round(totalHours * 2000).toLocaleString();
+  $('#cmpTravel').textContent = Math.round(totalHours / 100); // 旅行準備+滞在で100時間
+  $('#cmpCert').textContent = Math.max(1, Math.round(totalHours / 200)); // 資格1個200時間
+  $('#cmpMovie').textContent = Math.round(totalHours / 2);
+  $('#cmpExercise').textContent = Math.round(totalHours / 0.5);
+
+  setTimeout(() => observeCompareCards(), 100);
+
+  // シェア用に保存
+  state.result = {
+    totalHours: Math.round(totalHours),
+    totalMoney,
+    lateHours: Math.round(lateHours),
+    fixHours: Math.round(fixHours),
+    decHours: Math.round(decHours),
+    typeName,
+    recoveryHours: Math.round(recoveryHours)
+  };
+}
+
+// ============================================
+// COMPARE CARDS OBSERVER
+// ============================================
+function observeCompareCards() {
+  const items = $$('.compare-item');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  items.forEach(item => io.observe(item));
+}
+
+// ============================================
+// SHARE
+// ============================================
+function makeShareText() {
+  if (!state.result) return '';
+  const r = state.result;
+  return `完璧主義で年間${r.totalHours}時間（${fmt(r.totalMoney)}）溶かしてた😱
+
+🐢 先延ばし：${r.lateHours}時間
+🔧 手直し：${r.fixHours}時間
+🤔 決断回避：${r.decHours}時間
+
+タイプ判定：${r.typeName}
+
+「80点で出す」を始めれば
+${r.recoveryHours}時間取り戻せる計算
+
+#完璧主義 #時間損失 #人生損失 #Takuma
+${location.href}`;
+}
+
+$('#shareX').addEventListener('click', () => {
+  const url = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(makeShareText());
+  window.open(url, '_blank');
+});
+
+$('#shareCopy').addEventListener('click', async () => {
+  const text = makeShareText();
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast('結果をコピーしました');
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    showToast('結果をコピーしました');
+  }
+});
+
+function showToast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+// ============================================
+// INIT
+// ============================================
+updateAnnualHours();
+showStep(1);
+</script>
+</body>
+</html>
